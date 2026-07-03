@@ -170,7 +170,7 @@ export default function Contact() {
                                 aria-disabled={status === 'submitting'}
                                 aria-live="polite"
                                 onClick={(e) => status === 'submitting' && e.preventDefault()}
-                                className="w-full lg:w-max bg-mustard text-black font-bold py-6 px-16 rounded-badge text-lg hover:opacity-90 transition-all flex items-center justify-center gap-4 aria-disabled:opacity-70 aria-disabled:cursor-not-allowed"
+                                className="w-full lg:w-max bg-mustard text-black font-bold py-6 px-16 rounded-badge text-lg hover:opacity-90 transition-all flex items-center justify-center gap-4 aria-disabled:opacity-70 aria-disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-4 focus-visible:ring-offset-forest"
                             >
                                 {status === 'idle' && <>Send Message <span className="material-icons" aria-hidden="true">east</span></>}
                                 {status === 'submitting' && <>Sending... <span className="material-icons animate-spin" aria-hidden="true">autorenew</span></>}
