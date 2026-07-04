@@ -14,14 +14,25 @@ const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
 export default function Home() {
   return (
     <main className="relative">
+      <a
+        href="#main-content"
+        className="fixed top-4 left-4 z-[100] -translate-y-[150%] bg-mustard text-black px-6 py-3 rounded-badge font-bold transition-transform duration-300 focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black"
+      >
+        Skip to content
+      </a>
+
       <Navbar />
-      <Hero />
-      <Marquee />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Contact />
+
+      <div id="main-content" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Marquee />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+      </div>
+
       <Footer />
 
       {/* Background Animations */}
