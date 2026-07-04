@@ -16,6 +16,15 @@ export default function Contact() {
         const form = e.target;
         const formData = new FormData(form);
 
+        // 🛡️ Sentinel: Basic rate limiting to prevent form spam/abuse
+        const lastSubmission = localStorage.getItem('lastFormSubmission');
+        if (lastSubmission && Date.now() - parseInt(lastSubmission, 10) < 60000) {
+            console.error('Submission error: Please wait a minute before submitting again.');
+            setStatus('error');
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         // 🛡️ Sentinel: Strict email validation
         const emailField = formData.get(contactData.contactForm.fieldIds.email);
         if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.toString())) {
@@ -48,6 +57,10 @@ export default function Contact() {
                 signal: controller.signal,
             });
             clearTimeout(timeoutId);
+
+            // 🛡️ Sentinel: Record successful submission time for rate limiting
+            localStorage.setItem('lastFormSubmission', Date.now().toString());
+
             setStatus('success');
             form.reset();
             setTimeout(() => setStatus('idle'), 3000);
