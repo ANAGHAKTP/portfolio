@@ -12,6 +12,16 @@ export default function Contact() {
         e.preventDefault();
         if (status === 'submitting') return;
 
+        // 🛡️ Sentinel: Client-side rate limiting to mitigate spam/abuse
+        const lastSubmit = localStorage.getItem('lastSubmitTime');
+        const COOLDOWN_MS = 60000; // 1 minute cooldown
+        if (lastSubmit && Date.now() - parseInt(lastSubmit) < COOLDOWN_MS) {
+            console.error('Submission error: Please wait before submitting again.');
+            setStatus('error');
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         setStatus('submitting');
         const form = e.target;
         const formData = new FormData(form);
@@ -48,6 +58,7 @@ export default function Contact() {
                 signal: controller.signal,
             });
             clearTimeout(timeoutId);
+            localStorage.setItem('lastSubmitTime', Date.now().toString());
             setStatus('success');
             form.reset();
             setTimeout(() => setStatus('idle'), 3000);
