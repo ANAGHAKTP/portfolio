@@ -12,6 +12,15 @@ export default function Contact() {
         e.preventDefault();
         if (status === 'submitting') return;
 
+        // 🛡️ Sentinel: Client-side rate limiting (60s cooldown) to mitigate casual spam
+        const lastSubmission = localStorage.getItem('lastFormSubmission');
+        if (lastSubmission && Date.now() - parseInt(lastSubmission) < 60000) {
+            console.error('Submission error: Rate limit exceeded. Please wait a minute before trying again.');
+            setStatus('error');
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         setStatus('submitting');
         const form = e.target;
         const formData = new FormData(form);
@@ -48,6 +57,10 @@ export default function Contact() {
                 signal: controller.signal,
             });
             clearTimeout(timeoutId);
+
+            // 🛡️ Sentinel: Record successful submission for rate limiting
+            localStorage.setItem('lastFormSubmission', Date.now().toString());
+
             setStatus('success');
             form.reset();
             setTimeout(() => setStatus('idle'), 3000);
