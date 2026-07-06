@@ -1,3 +1,6 @@
 ## 2025-02-12 - Prevent Screen Reader Fragmentation for Visually Split Text
 **Learning:** Highly stylized typography that visually splits words (e.g., using nested SVGs inside letters) causes screen readers to read the text in broken fragments instead of the complete word.
 **Action:** Always wrap the fragmented visual elements in `aria-hidden="true"` and provide the complete word using a visually hidden `.sr-only` element. Ensure `.sr-only` is defined in Tailwind v4 `globals.css` if missing.
+## 2025-02-12 - Accessible "Skip to content" Implementation
+**Learning:** Using `sr-only` and `focus:not-sr-only` for skip links can sometimes lead to jarring focus states or position jumps. A more robust, visually pleasing industry standard pattern in Tailwind CSS involves positioning the element off-screen with translations (`-translate-y-full`) and transitioning it into view on focus (`focus:translate-y-0`).
+**Action:** When implementing "Skip to content" links, use translation-based hiding (e.g., `absolute top-0 left-0 -translate-y-full focus:translate-y-0 transition-transform`) rather than relying on `sr-only`. Also ensure the target container (e.g., `#main-content`) uses `tabIndex={-1}` and `focus:outline-none` so it receives programmatic focus without displaying an awkward focus ring around the entire page.
