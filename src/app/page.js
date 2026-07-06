@@ -14,18 +14,25 @@ const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
 export default function Home() {
   return (
     <main className="relative">
+      <a
+        href="#main-content"
+        className="absolute left-0 top-0 -translate-y-full focus:translate-y-0 z-[100] p-4 bg-mustard text-black font-bold transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <Hero />
-      <Marquee />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Contact />
-      <Footer />
+      <div id="main-content" tabIndex={-1} className="focus:outline-none">
+        <Hero />
+        <Marquee />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+        <Footer />
 
-      {/* Background Animations */}
-      <div className="fixed top-1/4 right-10 pointer-events-none opacity-10">
+        {/* Background Animations */}
+        <div className="fixed top-1/4 right-10 pointer-events-none opacity-10">
         <svg
           className="animate-spin-slow"
           height="100"
@@ -38,18 +45,19 @@ export default function Home() {
           ></path>
         </svg>
       </div>
-      <div className="fixed bottom-1/4 left-10 pointer-events-none opacity-10">
-        <svg height="80" viewBox="0 0 100 100" width="80">
-          <circle
-            cx="50"
-            cy="50"
-            fill="none"
-            r="40"
-            stroke="currentColor"
-            strokeDasharray="5,5"
-            strokeWidth="2"
-          ></circle>
-        </svg>
+        <div className="fixed bottom-1/4 left-10 pointer-events-none opacity-10">
+          <svg height="80" viewBox="0 0 100 100" width="80">
+            <circle
+              cx="50"
+              cy="50"
+              fill="none"
+              r="40"
+              stroke="currentColor"
+              strokeDasharray="5,5"
+              strokeWidth="2"
+            ></circle>
+          </svg>
+        </div>
       </div>
     </main>
   );
