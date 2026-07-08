@@ -13,9 +13,16 @@ const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
 
 export default function Home() {
   return (
-    <main className="relative">
+    <>
+      <a
+        href="#main-content"
+        className="fixed top-0 left-0 z-[100] p-3 m-3 -translate-y-full focus:translate-y-0 bg-mustard text-black font-bold rounded-badge transition-transform duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <Hero />
+      <main id="main-content" tabIndex={-1} className="relative focus:outline-none">
+        <Hero />
       <Marquee />
       <About />
       <Experience />
@@ -51,6 +58,7 @@ export default function Home() {
           ></circle>
         </svg>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
