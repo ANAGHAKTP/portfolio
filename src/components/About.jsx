@@ -32,6 +32,8 @@ export default function About() {
                     <div className="pt-4">
                         <a
                             href={aboutData.linkedin || "#"}
+                            target={aboutData.linkedin ? "_blank" : undefined}
+                            rel={aboutData.linkedin ? "noopener noreferrer" : undefined}
                             className="bg-black text-white px-10 py-5 rounded-badge font-bold text-sm uppercase tracking-widest flex items-center space-x-4 w-fit hover:bg-forest transition-colors"
                         >
                             <span>Contact me</span>
