@@ -13,18 +13,19 @@ const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
 
 export default function Home() {
   return (
-    <main className="relative">
+    <>
       <Navbar />
-      <Hero />
-      <Marquee />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Contact />
-      <Footer />
+      <main id="main-content" tabIndex={-1} className="relative focus:outline-none">
+        <Hero />
+        <Marquee />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+        <Footer />
 
-      {/* Background Animations */}
+        {/* Background Animations */}
       <div className="fixed top-1/4 right-10 pointer-events-none opacity-10">
         <svg
           className="animate-spin-slow"
@@ -38,19 +39,20 @@ export default function Home() {
           ></path>
         </svg>
       </div>
-      <div className="fixed bottom-1/4 left-10 pointer-events-none opacity-10">
-        <svg height="80" viewBox="0 0 100 100" width="80">
-          <circle
-            cx="50"
-            cy="50"
-            fill="none"
-            r="40"
-            stroke="currentColor"
-            strokeDasharray="5,5"
-            strokeWidth="2"
-          ></circle>
-        </svg>
-      </div>
-    </main>
+        <div className="fixed bottom-1/4 left-10 pointer-events-none opacity-10">
+          <svg height="80" viewBox="0 0 100 100" width="80">
+            <circle
+              cx="50"
+              cy="50"
+              fill="none"
+              r="40"
+              stroke="currentColor"
+              strokeDasharray="5,5"
+              strokeWidth="2"
+            ></circle>
+          </svg>
+        </div>
+      </main>
+    </>
   );
 }
