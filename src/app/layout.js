@@ -34,6 +34,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${serif.variable} ${sans.variable} antialiased bg-cream text-black transition-colors duration-300 font-sans`}
       >
+        <a href="#main-content" className="fixed left-0 top-0 z-[100] -translate-y-full focus:translate-y-0 transition-transform bg-mustard text-black px-6 py-3 font-bold rounded-br-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-cream">Skip to content</a>
         <Providers>{children}</Providers>
         <Analytics />
       </body>
