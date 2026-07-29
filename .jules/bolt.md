@@ -4,3 +4,6 @@
 ## 2024-11-20 - Static Data in Components
 **Learning:** Hardcoding static dictionaries or array manipulation rules inside the render loop of functional React components can cause unnecessary allocation and computation during re-renders, impacting client-side performance.
 **Action:** Move static data objects, configuration mapping structures, and pure filtering or flattening operations that only rely on constant imports outside of the component function.
+## 2026-07-29 - [Next.js Image Sizes Optimization]
+**Learning:** When using relative `vw` units in Next.js `<Image>` `sizes` props inside fixed-width containers, Next.js can generate massively oversized images on very large displays (e.g. 4k monitors), consuming excessive bandwidth and Vercel image optimization quota.
+**Action:** Always append a fixed pixel fallback cap (e.g., `640px`) to the `sizes` string and ensure all preceding items have a valid media condition.
