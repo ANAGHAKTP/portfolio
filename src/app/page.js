@@ -15,7 +15,8 @@ export default function Home() {
   return (
     <main className="relative">
       <Navbar />
-      <Hero />
+      <div id="main-content" tabIndex={-1} className="focus:outline-none">
+        <Hero />
       <Marquee />
       <About />
       <Experience />
@@ -23,6 +24,7 @@ export default function Home() {
       <Projects />
       <Contact />
       <Footer />
+      </div>
 
       {/* Background Animations */}
       <div className="fixed top-1/4 right-10 pointer-events-none opacity-10">
