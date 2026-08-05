@@ -34,7 +34,15 @@ export default function RootLayout({ children }) {
       <body
         className={`${serif.variable} ${sans.variable} antialiased bg-cream text-black transition-colors duration-300 font-sans`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <a
+            href="#main-content"
+            className="absolute left-4 top-4 z-[100] -translate-y-[200%] rounded-badge bg-mustard px-6 py-3 font-bold text-black transition-transform focus:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mustard focus-visible:ring-offset-2 focus-visible:ring-offset-forest"
+          >
+            Skip to content
+          </a>
+          {children}
+        </Providers>
         <Analytics />
       </body>
     </html>
