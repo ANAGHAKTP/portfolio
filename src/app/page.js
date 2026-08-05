@@ -15,13 +15,15 @@ export default function Home() {
   return (
     <main className="relative">
       <Navbar />
-      <Hero />
-      <Marquee />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Contact />
+      <div id="main-content" tabIndex={-1} className="focus:outline-none">
+        <Hero />
+        <Marquee />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Contact />
+      </div>
       <Footer />
 
       {/* Background Animations */}
