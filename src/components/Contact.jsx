@@ -10,6 +10,16 @@ export default function Contact() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        // 🛡️ Sentinel: Honeypot check to prevent automated bot spam
+        if (new FormData(e.target).get('bot-field')) {
+            console.warn('Submission error: Bot activity detected.');
+            setStatus('success'); // Silently succeed
+            e.target.reset();
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         if (status === 'submitting') return;
 
         setStatus('submitting');
@@ -106,6 +116,9 @@ export default function Contact() {
                             onSubmit={handleSubmit}
                             className="space-y-8"
                         >
+                            {/* 🛡️ Sentinel: Honeypot field for bot detection */}
+                            <input type="text" name="bot-field" className="sr-only" tabIndex="-1" aria-hidden="true" autoComplete="off" />
+
                             {/* Hidden Fields for Google Form */}
                             {contactData.contactForm.hiddenFields && Object.entries(contactData.contactForm.hiddenFields).map(([name, value]) => (
                                 <input key={name} type="hidden" name={name} value={value} />
