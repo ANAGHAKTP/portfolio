@@ -2,6 +2,7 @@ import Image from "next/image";
 import { aboutData, heroData } from "@/data/portfolio";
 
 export default function About() {
+    // ⚡ Bolt: Added fixed fallback cap to prevent massively oversized image generation
     return (
         <section className="py-24 px-8 lg:px-20 bg-cream text-black relative" id="about">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -53,7 +54,7 @@ export default function About() {
                                 className="w-full h-full object-cover"
                                 src={aboutData.image}
                                 fill
-                                sizes="(max-width: 768px) 100vw, 50vw"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 384px"
                             />
                             {/* Circle overlay as seen in mockup */}
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 border-[25px] border-cream/10 rounded-full"></div>
