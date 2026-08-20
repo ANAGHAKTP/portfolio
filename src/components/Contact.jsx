@@ -16,6 +16,15 @@ export default function Contact() {
         const form = e.target;
         const formData = new FormData(form);
 
+        // 🛡️ Sentinel: Check honeypot field to block bots silently
+        if (formData.get('bot-field')) {
+            console.info('Spam bot detected. Silently ignoring submission.');
+            setStatus('success');
+            form.reset();
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         // 🛡️ Sentinel: Strict email validation
         const emailField = formData.get(contactData.contactForm.fieldIds.email);
         if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.toString())) {
@@ -110,6 +119,12 @@ export default function Contact() {
                             {contactData.contactForm.hiddenFields && Object.entries(contactData.contactForm.hiddenFields).map(([name, value]) => (
                                 <input key={name} type="hidden" name={name} value={value} />
                             ))}
+
+                            {/* 🛡️ Sentinel: Visually hidden honeypot field to prevent bot spam */}
+                            <div className="sr-only" aria-hidden="true">
+                                <label htmlFor="bot-field">Don&apos;t fill this out if you&apos;re human:</label>
+                                <input type="text" id="bot-field" name="bot-field" tabIndex="-1" autoComplete="off" />
+                            </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-2 text-left relative group">
