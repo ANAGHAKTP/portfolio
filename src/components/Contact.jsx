@@ -90,6 +90,7 @@ export default function Contact() {
                                         href={social.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={`Visit Anagha's ${social.platform} profile`}
                                     >
                                         {social.platform}
                                     </a>
