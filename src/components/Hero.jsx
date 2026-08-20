@@ -126,7 +126,7 @@ export default function Hero() {
                             {FORMATTED_SOCIALS.map((social) => (
                                 <div key={social.platform} className="flex items-center space-x-6 group">
                                     <span className="w-8 h-[1px] bg-cream/20 group-hover:w-12 group-hover:bg-mustard transition-all duration-300"></span>
-                                    <a href={social.url} target="_blank" rel="noopener noreferrer" className="hover:text-mustard transition-colors flex items-center">
+                                    <a href={social.url} target="_blank" rel="noopener noreferrer" className="hover:text-mustard transition-colors flex items-center" aria-label={`Visit Anagha's ${social.platform} profile`}>
                                         <span className="opacity-40 mr-1.5">{social.prefix}</span>
                                         <span>{social.handle}</span>
                                     </a>
