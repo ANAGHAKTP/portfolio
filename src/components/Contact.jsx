@@ -16,6 +16,16 @@ export default function Contact() {
         const form = e.target;
         const formData = new FormData(form);
 
+        // 🛡️ Sentinel: Check for honeypot bot-field
+        const botField = formData.get('bot-field');
+        if (botField) {
+            console.warn('Bot detected by honeypot.');
+            setStatus('success'); // Silently succeed
+            form.reset();
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         // 🛡️ Sentinel: Strict email validation
         const emailField = formData.get(contactData.contactForm.fieldIds.email);
         if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.toString())) {
@@ -106,6 +116,9 @@ export default function Contact() {
                             onSubmit={handleSubmit}
                             className="space-y-8"
                         >
+                            {/* 🛡️ Sentinel: Visually hidden honeypot field to detect and prevent automated bot submissions */}
+                            <input type="text" name="bot-field" className="sr-only" tabIndex="-1" aria-hidden="true" autoComplete="off" />
+
                             {/* Hidden Fields for Google Form */}
                             {contactData.contactForm.hiddenFields && Object.entries(contactData.contactForm.hiddenFields).map(([name, value]) => (
                                 <input key={name} type="hidden" name={name} value={value} />
