@@ -6,3 +6,7 @@
 **Vulnerability:** The contact form forwarded unsanitized `FormData` directly to Google Forms. While Google Forms sanitizes data on its end, the application lacked client-side defense-in-depth sanitization, potentially allowing basic XSS payloads to pass through the frontend. Furthermore, relying entirely on HTML5 validation for email fields allows bypass if an attacker intercepts and modifies the request.
 **Learning:** External integrations without a custom backend require robust client-side validation and sanitization as a first line of defense before transmission, even if the external service provides its own security measures.
 **Prevention:** Always implement strict input validation (e.g., regex checks) and basic sanitization (e.g., escaping `<` and `>` to HTML entities) on the `FormData` entries before submitting to external APIs.
+## 2025-06-29 - Prevent automated bot spam via honeypot
+**Vulnerability:** The publicly exposed contact form lacked protections against automated bot submissions, which can lead to spam or denial-of-service.
+**Learning:** Using a visually hidden honeypot input is a simple, dependency-free method to trap bots that automatically fill all form fields, without impacting legitimate users.
+**Prevention:** Always implement a honeypot field on public-facing forms and silently succeed if populated to trick bots.
