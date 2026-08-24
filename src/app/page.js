@@ -15,6 +15,7 @@ export default function Home() {
   return (
     <main className="relative">
       <Navbar />
+      <div id="main-content" tabIndex={-1} className="focus:outline-none">
       <Hero />
       <Marquee />
       <About />
@@ -50,6 +51,7 @@ export default function Home() {
             strokeWidth="2"
           ></circle>
         </svg>
+      </div>
       </div>
     </main>
   );
