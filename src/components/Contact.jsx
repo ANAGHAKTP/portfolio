@@ -16,6 +16,15 @@ export default function Contact() {
         const form = e.target;
         const formData = new FormData(form);
 
+        // 🛡️ Sentinel: Honeypot check to prevent automated bot spam
+        const botField = formData.get('bot-field');
+        if (botField) {
+            console.log('Submission successful.'); // Silently succeed to trick bots
+            setStatus('success');
+            setTimeout(() => setStatus('idle'), 3000);
+            return;
+        }
+
         // 🛡️ Sentinel: Strict email validation
         const emailField = formData.get(contactData.contactForm.fieldIds.email);
         if (emailField && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.toString())) {
@@ -28,6 +37,7 @@ export default function Contact() {
         // 🛡️ Sentinel: Basic XSS sanitization (converting < and > to HTML entities)
         const sanitizedData = new FormData();
         for (const [key, value] of formData.entries()) {
+            if (key === 'bot-field') continue; // Don't forward honeypot field
             if (typeof value === 'string') {
                 sanitizedData.append(key, value.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
             } else {
@@ -110,6 +120,7 @@ export default function Contact() {
                             {contactData.contactForm.hiddenFields && Object.entries(contactData.contactForm.hiddenFields).map(([name, value]) => (
                                 <input key={name} type="hidden" name={name} value={value} />
                             ))}
+                            <input type="text" name="bot-field" className="sr-only" tabIndex="-1" aria-hidden="true" autoComplete="off" />
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-2 text-left relative group">
