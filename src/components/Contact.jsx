@@ -90,6 +90,7 @@ export default function Contact() {
                                         href={social.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={`Visit my ${social.platform} profile`}
                                     >
                                         {social.platform}
                                     </a>
@@ -148,13 +149,14 @@ export default function Contact() {
                                     <label htmlFor="message" className="text-sm font-bold uppercase tracking-widest opacity-60 group-focus-within:text-mustard transition-colors duration-300">
                                         Message<span className="text-mustard ml-1" aria-hidden="true">*</span>
                                     </label>
-                                    <span className="text-[10px] font-sans font-bold uppercase tracking-widest opacity-40">
+                                    <span id="message-counter" className="text-[10px] font-sans font-bold uppercase tracking-widest opacity-40">
                                         {messageLength} / 2000
                                     </span>
                                 </div>
                                 <textarea
                                     id="message"
                                     name={contactData.contactForm.fieldIds.message}
+                                    aria-describedby="message-counter"
                                     rows="1"
                                     required
                                     maxLength={2000}
