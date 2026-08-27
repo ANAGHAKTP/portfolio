@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { aboutData, heroData } from "@/data/portfolio";
 
+// ⚡ Bolt: Capped Image sizes with a 600px fallback to prevent oversized loading on ultrawide viewports within max-w-sm
 export default function About() {
     return (
         <section className="py-24 px-8 lg:px-20 bg-cream text-black relative" id="about">
@@ -53,7 +54,7 @@ export default function About() {
                                 className="w-full h-full object-cover"
                                 src={aboutData.image}
                                 fill
-                                sizes="(max-width: 768px) 100vw, 50vw"
+                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                             />
                             {/* Circle overlay as seen in mockup */}
                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 border-[25px] border-cream/10 rounded-full"></div>
